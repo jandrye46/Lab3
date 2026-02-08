@@ -1,0 +1,167 @@
+"""
+Maximum Library
+Student ID: 001186654
+Author: Jandry Estrada
+
+This library provides methods to find the maximum of 2 or 3 numbers.
+Numbers can be integers or floats.
+"""
+
+
+class MaxLibrary:
+    """A library class for finding maximum values."""
+    
+    @staticmethod
+    def Max(num1, num2, num3=None):
+        """
+        Find the maximum of 2 or 3 numbers.
+        
+        Parameters:
+        -----------
+        num1 : int or float
+            First number
+        num2 : int or float
+            Second number
+        num3 : int or float, optional
+            Third number (default is None)
+        
+        Returns:
+        --------
+        int or float
+            The maximum value among the provided numbers
+        
+        Examples:
+        ---------
+        >>> MaxLibrary.Max(5, 10)
+        10
+        >>> MaxLibrary.Max(3.5, 2.1, 7.8)
+        7.8
+        """
+        if num3 is None:
+            # Find max of 2 numbers
+            return num1 if num1 > num2 else num2
+        else:
+            # Find max of 3 numbers
+            max_of_first_two = num1 if num1 > num2 else num2
+            return max_of_first_two if max_of_first_two > num3 else num3
+    
+    @staticmethod
+    def Maximum(num1, num2, num3=None):
+        """
+        Alternative method name for finding maximum.
+        This is an alias for Max() method.
+        
+        Parameters:
+        -----------
+        num1 : int or float
+            First number
+        num2 : int or float
+            Second number
+        num3 : int or float, optional
+            Third number (default is None)
+        
+        Returns:
+        --------
+        int or float
+            The maximum value among the provided numbers
+        """
+        return MaxLibrary.Max(num1, num2, num3)
+    
+    @staticmethod
+    def FindMax(*numbers):
+        """
+        Find maximum from variable number of arguments.
+        
+        Parameters:
+        -----------
+        *numbers : int or float
+            Variable number of numeric arguments
+        
+        Returns:
+        --------
+        int or float
+            The maximum value among all provided numbers
+        
+        Raises:
+        -------
+        ValueError
+            If no numbers are provided
+        
+        Examples:
+        ---------
+        >>> MaxLibrary.FindMax(1, 5, 3)
+        5
+        >>> MaxLibrary.FindMax(2.5, 8.1)
+        8.1
+        """
+        if len(numbers) == 0:
+            raise ValueError("At least one number must be provided")
+        
+        max_value = numbers[0]
+        for num in numbers[1:]:
+            if num > max_value:
+                max_value = num
+        return max_value
+
+
+# Standalone functions (alternative to class methods)
+def Max(num1, num2, num3=None):
+    """Standalone function to find maximum of 2 or 3 numbers."""
+    return MaxLibrary.Max(num1, num2, num3)
+
+
+def Maximum(num1, num2, num3=None):
+    """Standalone function to find maximum of 2 or 3 numbers."""
+    return MaxLibrary.Maximum(num1, num2, num3)
+
+
+if __name__ == "__main__":
+    # Test cases
+    print("=" * 50)
+    print("Maximum Library - Test Cases")
+    print("Student ID: 001186654")
+    print("=" * 50)
+    
+    # Test with 2 integers
+    print("\nTest 1: Max of 2 integers")
+    result1 = MaxLibrary.Max(15, 23)
+    print(f"Max(15, 23) = {result1}")
+    
+    # Test with 3 integers
+    print("\nTest 2: Max of 3 integers")
+    result2 = MaxLibrary.Max(45, 12, 67)
+    print(f"Max(45, 12, 67) = {result2}")
+    
+    # Test with 2 floats
+    print("\nTest 3: Max of 2 floats")
+    result3 = MaxLibrary.Maximum(3.14, 2.71)
+    print(f"Maximum(3.14, 2.71) = {result3}")
+    
+    # Test with 3 floats
+    print("\nTest 4: Max of 3 floats")
+    result4 = MaxLibrary.Maximum(5.5, 8.2, 6.7)
+    print(f"Maximum(5.5, 8.2, 6.7) = {result4}")
+    
+    # Test with mixed numbers
+    print("\nTest 5: Max of mixed numbers")
+    result5 = MaxLibrary.Max(10, 15.5, 12)
+    print(f"Max(10, 15.5, 12) = {result5}")
+    
+    # Test with negative numbers
+    print("\nTest 6: Max of negative numbers")
+    result6 = MaxLibrary.Max(-5, -2, -8)
+    print(f"Max(-5, -2, -8) = {result6}")
+    
+    # Test FindMax with variable arguments
+    print("\nTest 7: FindMax with variable arguments")
+    result7 = MaxLibrary.FindMax(3, 7, 2, 9, 1, 5)
+    print(f"FindMax(3, 7, 2, 9, 1, 5) = {result7}")
+    
+    # Test standalone functions
+    print("\nTest 8: Using standalone function")
+    result8 = Max(100, 200)
+    print(f"Max(100, 200) = {result8}")
+    
+    print("\n" + "=" * 50)
+    print("All tests completed successfully!")
+    print("=" * 50)
